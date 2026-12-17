@@ -1,19 +1,28 @@
 # readme-req
 
-파이썬 스크립트가 있는 폴더를 분석해 `README.md`와 `requirements.txt`를 만들거나 갱신하는 Claude Code 스킬입니다. 동작 규칙은 [SKILL.md](SKILL.md)에 있습니다.
+파이썬 스크립트가 있는 폴더를 분석해 `README.md`와 `requirements.txt`를 만들거나 갱신하는 Claude Code 스킬입니다. 동작 규칙은 [SKILL.md](skills/readme-req/SKILL.md)에 있습니다.
 
 ## 설치
 
-Node.js가 있으면 한 줄로 설치할 수 있습니다. `<사용자명>/<저장소명>`은 GitHub 저장소 주소에 맞게 바꿉니다.
+아래 명령 중 하나를 실행합니다. 같은 이름의 스킬이 이미 있으면 덮어씁니다.
 
-```bash
-npx skills add <사용자명>/<저장소명> --skill readme-req -g -a claude-code
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\readme-req" | Out-Null
+irm https://raw.githubusercontent.com/Oztalun/readme-req-skill/HEAD/skills/readme-req/SKILL.md -OutFile "$HOME\.claude\skills\readme-req\SKILL.md"
 ```
 
-직접 설치하려면 `SKILL.md`를 아래 경로에 복사합니다.
+macOS / Linux:
 
-```text
-~/.claude/skills/readme-req/SKILL.md
+```bash
+curl -fsSL --create-dirs -o ~/.claude/skills/readme-req/SKILL.md https://raw.githubusercontent.com/Oztalun/readme-req-skill/HEAD/skills/readme-req/SKILL.md
+```
+
+Node.js가 있으면 `skills` CLI로도 설치할 수 있습니다.
+
+```bash
+npx skills add Oztalun/readme-req-skill --skill readme-req -g -a claude-code
 ```
 
 ## 사용법
